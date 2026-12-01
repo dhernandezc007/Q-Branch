@@ -1476,3 +1476,37 @@ a.division-card:hover {
     }
 }
 
+/* =========================================
+   HOME / MI6 EMBLEM
+   ========================================= */
+
+.welcome-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+.welcome-emblem {
+    flex: none;
+    width: clamp(180px, 22vw, 260px);
+    height: auto;
+    filter: drop-shadow(0 0 32px rgba(57, 135, 255, 0.18));
+}
+
+@media (max-width: 860px) {
+    .welcome-hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .welcome-section {
+        padding-top: 32px;
+    }
+
+    .welcome-emblem {
+        width: 160px;
+        margin-top: 48px;
+    }
+}

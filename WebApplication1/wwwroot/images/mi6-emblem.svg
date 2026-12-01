@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="t">
+  <title id="t">MI6 — Secret Intelligence Service emblem</title>
+  <defs>
+    <path id="ring-top" d="M 34 120 A 86 86 0 0 1 206 120" />
+    <path id="ring-bottom" d="M 30 120 A 90 90 0 0 0 210 120" />
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#10233b" />
+      <stop offset="100%" stop-color="#07111f" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer seal -->
+  <circle cx="120" cy="120" r="116" fill="#07111f" stroke="#31557d" stroke-width="2" />
+  <circle cx="120" cy="120" r="108" fill="none" stroke="#3987ff" stroke-width="1.5" />
+  <circle cx="120" cy="120" r="72" fill="url(#glow)" stroke="#3987ff" stroke-width="1.5" />
+  <circle cx="120" cy="120" r="66" fill="none" stroke="#203650" stroke-width="1" stroke-dasharray="2 4" />
+
+  <!-- Ring lettering -->
+  <text font-family="Avenir Next, Segoe UI, sans-serif" font-size="12" font-weight="600"
+        letter-spacing="1.9" fill="#8ba1bf" text-anchor="middle">
+    <textPath href="#ring-top" startOffset="50%">SECRET INTELLIGENCE SERVICE</textPath>
+  </text>
+  <text font-family="Avenir Next, Segoe UI, sans-serif" font-size="11" font-weight="600"
+        letter-spacing="4" fill="#5f7695" text-anchor="middle" dominant-baseline="hanging">
+    <textPath href="#ring-bottom" startOffset="50%">EST. 1909 · LONDON</textPath>
+  </text>
+
+  <!-- Side stars -->
+  <g fill="#65a8ff">
+    <path d="M 26 120 l 3 -6 l 3 6 l -3 6 z" />
+    <path d="M 208 120 l 3 -6 l 3 6 l -3 6 z" />
+  </g>
+
+  <!-- Centre mark -->
+  <text x="120" y="102" font-family="Georgia, serif" font-size="30" fill="#65a8ff" text-anchor="middle">⚜</text>
+  <text x="120" y="142" font-family="Avenir Next, Segoe UI, sans-serif" font-size="40" font-weight="700"
+        letter-spacing="2" fill="#eef4ff" text-anchor="middle">MI6</text>
+  <line x1="96" y1="152" x2="144" y2="152" stroke="#3987ff" stroke-width="1.5" />
+  <text x="120" y="164" font-family="Avenir Next, Segoe UI, sans-serif" font-size="7" font-weight="600"
+        letter-spacing="1.6" fill="#8ba1bf" text-anchor="middle">SEMPER OCCULTUS</text>
+</svg>
