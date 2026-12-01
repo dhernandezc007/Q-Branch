@@ -1,0 +1,108 @@
+
+@model List<WebApplication1.Models.OperationModel>
+
+@{
+    ViewData["Title"] = "Operations";
+}
+
+<div class="create-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        OPERATIONS DIVISION / REGISTER
+    </div>
+
+    <div class="create-heading">
+        <div>
+            <h1>Operation <span>Register</span></h1>
+            <p>Create and manage temporary operation records.</p>
+        </div>
+        
+        <div class="record-stamp">
+            <span>DOCUMENT</span>
+            <strong>002-A</strong>
+            <span>CONFIDENTIAL</span>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">01</span>
+                <span class="panel-title">NEW OPERATION</span>
+            </div>
+        </div>
+
+        <form asp-action="Create" method="post">
+            <div class="form-field">
+                <label for="name">OPERATION NAME</label>
+                <input id="name" name="name" class="form-input"
+                       placeholder="e.g. Monaco Reception" required />
+            </div>
+
+            <div class="form-field">
+                <label for="description">DESCRIPTION</label>
+                <textarea id="description" name="description"
+                          class="form-input"
+                          placeholder="Enter operation details"></textarea>
+            </div>
+            
+            <div class="form-field">
+                <label for="agent">AGENT</label>
+                <textarea id="agent" name="agent"
+                          class="form-input"
+                          placeholder="Enter operation details"></textarea>
+            </div>
+
+            <div class="form-footer">
+                <span class="required-note">TEMPORARY RECORD</span>
+                <button type="submit" class="submit-button">
+                    CREATE OPERATION <span>→</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="form-panel" style="margin-top: 24px;">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">02</span>
+                <span class="panel-title">CURRENT OPERATIONS</span>
+            </div>
+            <span class="panel-code">@Model.Count RECORD(S)</span>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <p>No operations registered. Create your first record above.</p>
+        }
+        else
+        {
+            foreach (var operation in Model)
+            {
+                <div class="operation-row">
+                    <div>
+                        <strong>@operation.Name</strong>
+                        <p>@operation.Description</p>
+                        <p>@operation.Agent</p>
+                        <span class="field-hint">REF. OP-@operation.Id.ToString("D3")</span>
+                    </div>
+
+                    <div class="operation-actions">
+                        <a asp-action="Edit"
+                           asp-route-id="@operation.Id"
+                           class="operation-link">EDIT</a>
+
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden" name="id"
+                                   value="@operation.Id" />
+                            <button type="submit"
+                                    class="operation-link delete-link">
+                                DELETE
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

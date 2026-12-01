@@ -1,0 +1,84 @@
+
+@{
+    ViewData["Title"] = "Command Center";
+}
+
+<section class="home-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        SIS / INTERNAL NETWORK
+        <span class="eyebrow-divider">/</span>
+        COMMAND CENTER
+    </div>
+
+    <div class="welcome-section">
+        <p class="welcome-label">INTELLIGENCE SERVICE</p>
+
+        <h1>
+            United Kingdom's Foreign Intelligence Agency<br />
+            <span>MI6</span>
+        </h1>
+
+        <p class="welcome-description">
+            Welcome to Q Branch. 
+        </p>
+        
+        
+        <div class="home-actions">
+            <a asp-controller="Agent"
+               asp-action="Create"
+               class="submit-button home-primary-button">
+                REGISTER NEW AGENT <span>→</span>
+            </a>
+        </div> 
+        
+        
+    </div>
+
+    <div class="section-heading">
+        <span>DIRECTORY ACCESS</span>
+        <span class="panel-code">SELECT A DIVISION</span>
+    </div>
+
+    <div class="division-grid">
+        <a asp-controller="Agent"
+           asp-action="Create"
+           class="division-card">
+            <span class="division-number">01 / PERSONNEL</span>
+            <span class="division-title">Agent Registry</span>
+            <span class="division-description">
+                Establish a new personnel record.
+            </span>
+            <span class="division-arrow">↗</span>
+        </a>
+
+            <a asp-controller="Operation"
+               asp-action="Index"
+            class="division-card">
+            <span class="division-number">02 / OPERATIONS</span>
+            <span class="division-title">Field Operations</span>
+            <span class="division-description">
+                Operational tracking and mission records.
+            </span>
+            <span class="division-arrow">↗</span>
+            </a>
+
+        <!--
+        <div class="division-card division-disabled">
+            <span class="division-number">03 / INTELLIGENCE</span>
+            <span class="division-title">Classified Code</span>
+            <span class="division-description">
+                Centralized intelligence and encrypted code.
+            </span>
+            <span class="division-arrow">↗</span>
+        </div>
+        -->
+        
+    </div>
+
+    <div class="home-notice">
+        <span class="status-dot"></span>
+        <span>NETWORK STATUS: OPERATIONAL</span>
+        <span class="panel-code">SIS / INTERNAL</span>
+    </div>
+</section>

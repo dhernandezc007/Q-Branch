@@ -1,0 +1,90 @@
+ @model WebApplication1.Models.AgentModel
+
+@{
+    ViewData["Title"] = "Edit Agent Status";
+    ViewData["Section"] = "PERSONNEL / STATUS AMENDMENT";
+}
+
+<div class="edit-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        PERSONNEL DIVISION
+        <span class="eyebrow-divider">/</span>
+        STATUS AMENDMENT
+    </div>
+
+    <div class="edit-heading">
+        <div>
+            <h1>Agent <span>Status</span></h1>
+            <p>Amend the operational status of an existing personnel record.</p>
+        </div>
+
+        <div class="record-stamp">
+            <span>PERSONNEL ID</span>
+            <strong>@Model.Id</strong>
+            <span>CONFIDENTIAL</span>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">01</span>
+                <span class="panel-title">PERSONNEL RECORD</span>
+            </div>
+            <span class="panel-code">SIS / REGISTRY</span>
+        </div>
+
+        <div class="agent-details">
+            <div class="detail-field">
+                <span class="detail-label">AGENT IDENTIFIER</span>
+                <span class="detail-value">@Model.Id</span>
+            </div>
+
+            <div class="detail-field">
+                <span class="detail-label">FULL NAME</span>
+                <span class="detail-value">@Model.Name</span>
+            </div>
+
+            <div class="detail-field">
+                <span class="detail-label">NATIONALITY</span>
+                <span class="detail-value">@Model.Nationality</span>
+            </div>
+
+            <div class="detail-field">
+                <span class="detail-label">ORGANIZATION</span>
+                <span class="detail-value">@Model.Organization</span>
+            </div>
+        </div>
+
+        <form asp-controller="Agent" asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="status-section">
+                <label asp-for="Status" class="detail-label">AGENT STATUS</label>
+                <p class="status-description">
+                    Select the current operational status for this agent.
+                </p>
+
+                <select asp-for="Status" class="status-select">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-footer">
+                <span class="required-note">REF. SIS-STATUS-01</span>
+
+                <button type="submit" class="submit-button">
+                    UPDATE STATUS <span>→</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <a asp-controller="Agent" asp-action="Create" class="back-link">
+        ← Return to Agent Registry
+    </a>
+</div>
