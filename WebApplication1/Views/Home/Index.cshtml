@@ -22,8 +22,8 @@
         <p class="welcome-description">
             Welcome to Q Branch. 
         </p>
-        
-        
+    
+    
         <div class="home-actions">
             <a asp-controller="Agent"
                asp-action="Create"
@@ -31,8 +31,8 @@
                 REGISTER NEW AGENT <span>→</span>
             </a>
         </div> 
-        
-        
+    
+    
     </div>
 
     <div class="section-heading">
@@ -70,6 +70,17 @@
             <span class="division-title">Most Wanted</span>
             <span class="division-description">
                 Hostile individuals and organizations of interest.
+            </span>
+            <span class="division-arrow">↗</span>
+        </a>
+
+        <a asp-controller="Tracking"
+           asp-action="Index"
+           class="division-card">
+            <span class="division-number">04 / TRACKING</span>
+            <span class="division-title">Agent Tracking</span>
+            <span class="division-description">
+                World map of field agent positions.
             </span>
             <span class="division-arrow">↗</span>
         </a>

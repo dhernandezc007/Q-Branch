@@ -1220,3 +1220,259 @@ a.division-card:hover {
     .terminal-shake { animation: none; }
     .terminal-overlay { transition: none; }
 }
+
+/* =========================================
+   OPERATIONS / MISSION ASSIGNMENT
+   ========================================= */
+
+.wanted-badge.op-status-planning  { border-color: var(--border-bright); color: var(--muted); }
+.wanted-badge.op-status-active    { border-color: #c78a3a; color: #f0b46a; }
+.wanted-badge.op-status-completed { border-color: #3f9a64; color: #7dd9a0; }
+.wanted-badge.op-status-aborted   { border-color: #c74a4a; color: #ef8585; }
+
+.briefing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin: 18px 0 24px;
+}
+
+.briefing-name {
+    margin: 16px 0 6px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.briefing-facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 18px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.briefing-facts dt {
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding-top: 3px;
+}
+
+.briefing-facts dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+.briefing-notes,
+.briefing-empty {
+    color: #91a2bd;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TRACKING / WORLD MAP
+   ========================================= */
+
+.tracking-page {
+    max-width: 1280px;
+}
+
+.tracking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+}
+
+.tracking-map-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+#tracking-map {
+    height: 560px;
+    background: #0a0f16;
+    isolation: isolate; /* keep Leaflet's z-indexes below the access terminal */
+}
+
+.tracking-list {
+    max-height: 562px;
+    overflow-y: auto;
+}
+
+.tracking-agent {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border: none;
+    border-bottom: 1px solid #263751;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.tracking-agent:hover strong {
+    color: var(--blue-bright);
+}
+
+.tracking-agent-text {
+    display: grid;
+    gap: 3px;
+}
+
+.tracking-agent-text strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.tracking-agent-text span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.tracking-agent-text em {
+    color: var(--dim);
+    font-size: 9px;
+    font-style: normal;
+    letter-spacing: 1px;
+}
+
+.tracking-pin-dot {
+    display: inline-block;
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: 4px;
+    border-radius: 50%;
+}
+
+.state-deployed { --pin: #ff5d5d; }
+.state-en-route { --pin: #f0b46a; }
+.state-at-hq    { --pin: #65a8ff; }
+
+.tracking-pin-dot { background: var(--pin); }
+
+.tracking-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-top: 14px;
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.tracking-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tracking-legend .tracking-pin-dot {
+    margin-top: 0;
+}
+
+/* Turn OpenStreetMap's light tiles into a dark, blue-tinted map. */
+.tracking-tiles {
+    filter: invert(1) hue-rotate(200deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+
+.tracking-marker {
+    position: relative;
+    width: 18px;
+    height: 18px;
+}
+
+.tracking-marker .core {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--pin);
+    box-shadow: 0 0 0 2px #07111f;
+}
+
+.tracking-marker .pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--pin);
+    opacity: 0.5;
+    animation: tracking-pulse 1.8s ease-out infinite;
+}
+
+.tracking-marker .tag {
+    position: absolute;
+    left: 20px;
+    top: 0;
+    padding: 1px 5px;
+    background: rgba(7, 17, 31, 0.85);
+    border: 1px solid var(--pin);
+    color: #eef4ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+@keyframes tracking-pulse {
+    from { transform: scale(0.6); opacity: 0.6; }
+    to   { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tracking-marker .pulse { animation: none; }
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #0b1a2d;
+    color: var(--text);
+    border: 1px solid var(--border-bright);
+    border-radius: 0;
+}
+
+.tracking-popup {
+    display: grid;
+    gap: 4px;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+.tracking-popup strong {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.tracking-popup .where {
+    color: var(--text);
+}
+
+.tracking-popup a {
+    color: var(--blue-bright);
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: rgba(7, 17, 31, 0.75);
+    color: var(--dim);
+}
+
+.leaflet-container .leaflet-control-attribution a {
+    color: var(--muted);
+}
+
+@media (max-width: 900px) {
+    .tracking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #tracking-map {
+        height: 420px;
+    }
+}
+

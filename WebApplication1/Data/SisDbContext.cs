@@ -11,6 +11,18 @@ public class SisDbContext(DbContextOptions<SisDbContext> options) : DbContext(op
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Computed from LocationId, not stored.
+        modelBuilder.Entity<OperationModel>().Ignore(o => o.Location);
+
+        // Deleting an agent or target keeps the operation but clears the link.
+        modelBuilder.Entity<OperationModel>()
+            .HasOne(o => o.Agent).WithMany(a => a.Operations)
+            .HasForeignKey(o => o.AgentId).OnDelete(DeleteBehavior.SetNull);
+
+        modelBuilder.Entity<OperationModel>()
+            .HasOne(o => o.Target).WithMany(t => t.Operations)
+            .HasForeignKey(o => o.TargetId).OnDelete(DeleteBehavior.SetNull);
+
         // Seeded with targets from the Daniel Craig era films (2006–2021).
         modelBuilder.Entity<MostWantedModel>().HasData(
             new MostWantedModel { Id = 1, Name = "SPECTRE", Alias = "Special Executive for Counter-intelligence, Terrorism, Revenge and Extortion", Type = "Organization", ThreatLevel = "Extreme", Status = "Leadership Eliminated", Affiliation = "—", LastKnownLocation = "Rome, Italy / Global", Film = "Spectre; No Time to Die", Notes = "Global criminal syndicate. Umbrella over Quantum. Board wiped out by Heracles at Cuba gathering." },

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
 
@@ -9,7 +10,7 @@ public class AgentController(SisDbContext db) : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        return View(db.Agents.OrderBy(a => a.Id).ToList());
+        return View(db.Agents.Include(a => a.Operations).OrderBy(a => a.Id).ToList());
     }
 
     [HttpPost]

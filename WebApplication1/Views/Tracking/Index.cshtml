@@ -1,0 +1,135 @@
+@model List<WebApplication1.Controllers.TrackingController.AgentPosition>
+
+@{
+    ViewData["Title"] = "Tracking";
+    var deployed = Model.Count(p => p.State != "At HQ");
+}
+
+<div class="create-page tracking-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        TRACKING DIVISION / GLOBAL POSITIONS
+    </div>
+
+    <div class="create-heading">
+        <div>
+            <h1>Agent <span>Tracking</span></h1>
+            <p>Live positions of field agents, taken from their current operation.</p>
+        </div>
+
+        <div class="record-stamp">
+            <span>IN THE FIELD</span>
+            <strong>@deployed / @Model.Count</strong>
+            <span>AGENTS</span>
+        </div>
+    </div>
+
+    <div class="tracking-layout">
+        <div class="tracking-map-panel">
+            <div id="tracking-map" aria-label="World map showing agent positions"></div>
+        </div>
+
+        <div class="form-panel tracking-list">
+            <div class="form-panel-header">
+                <div>
+                    <span class="panel-index">01</span>
+                    <span class="panel-title">AGENTS</span>
+                </div>
+                <span class="panel-code">@Model.Count TRACKED</span>
+            </div>
+
+            @if (Model.Count == 0)
+            {
+                <p class="briefing-empty">
+                    No agents to track.
+                    <a asp-controller="Agent" asp-action="Create" class="operation-link">REGISTER AN AGENT</a>
+                </p>
+            }
+
+            @for (var i = 0; i < Model.Count; i++)
+            {
+                var p = Model[i];
+                <button type="button" class="tracking-agent" data-index="@i">
+                    <span class="tracking-pin-dot state-@p.State.Replace(" ", "-").ToLower()"></span>
+                    <span class="tracking-agent-text">
+                        <strong>@p.AgentId — @p.AgentName</strong>
+                        <span>@p.Location</span>
+                        <em>@p.State.ToUpper()@(p.OperationName != null ? $" · OP {p.OperationName.ToUpper()}" : "")</em>
+                    </span>
+                </button>
+            }
+
+            <div class="tracking-legend">
+                <span><i class="tracking-pin-dot state-deployed"></i> DEPLOYED</span>
+                <span><i class="tracking-pin-dot state-en-route"></i> EN ROUTE</span>
+                <span><i class="tracking-pin-dot state-at-hq"></i> AT HQ</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="~/lib/leaflet/leaflet.css" />
+    <script src="~/lib/leaflet/leaflet.js"></script>
+    <script>
+    (() => {
+        const positions = @Json.Serialize(Model);
+        const briefingUrl = "@Url.Action("Briefing", "Operation")";
+
+        const map = L.map("tracking-map", {
+            worldCopyJump: true,
+            minZoom: 2,
+            zoomSnap: 0.25
+        }).setView([25, 10], 2);
+
+        // OpenStreetMap's standard tiles need no API key; CSS darkens them to match the site.
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            className: "tracking-tiles",
+            maxZoom: 18
+        }).addTo(map);
+
+        const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+            ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+        // Spread out agents that share the exact same spot so every pin stays clickable.
+        const seen = {};
+        const markers = positions.map(p => {
+            const key = p.lat + "," + p.lng;
+            const n = seen[key] = (seen[key] ?? -1) + 1;
+            const angle = n * 2.4, radius = n ? 0.15 * Math.sqrt(n) : 0;
+            const latLng = [p.lat + radius * Math.sin(angle), p.lng + radius * Math.cos(angle)];
+
+            const stateClass = "state-" + p.state.replace(" ", "-").toLowerCase();
+            const icon = L.divIcon({
+                className: "",
+                html: `<div class="tracking-marker ${stateClass}"><span class="pulse"></span><span class="core"></span><span class="tag">${esc(p.agentId)}</span></div>`,
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+            });
+
+            const op = p.operationId
+                ? `<div>OPERATION <a href="${briefingUrl}/${p.operationId}">${esc(p.operationName)}</a></div>` +
+                  (p.targetName ? `<div>TARGET ${esc(p.targetName)}</div>` : "")
+                : `<div>No current operation</div>`;
+
+            return L.marker(latLng, { icon, title: `${p.agentId} ${p.agentName}` })
+                .addTo(map)
+                .bindPopup(`<div class="tracking-popup">
+                    <strong>${esc(p.agentId)} — ${esc(p.agentName)}</strong>
+                    <div class="where">${esc(p.location)}</div>
+                    <div class="state">${esc(p.state.toUpperCase())}${p.agentStatus === "Inactive" ? " · INACTIVE" : ""}</div>
+                    ${op}
+                </div>`);
+        });
+
+        document.querySelectorAll(".tracking-agent").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const marker = markers[Number(btn.dataset.index)];
+                map.flyTo(marker.getLatLng(), 6, { duration: 1.2 });
+                marker.openPopup();
+            });
+        });
+    })();
+    </script>
+}

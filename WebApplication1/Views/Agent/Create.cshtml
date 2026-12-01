@@ -144,6 +144,19 @@
                         <p><strong>NATIONALITY:</strong> @agent.Nationality</p>
                         <p><strong>ORGANIZATION:</strong> @agent.Organization</p>
                         <p><strong>STATUS:</strong> @agent.Status</p>
+                        <p>
+                            <strong>ASSIGNMENTS:</strong>
+                            @if (agent.Operations.Count == 0)
+                            {
+                                <span>None</span>
+                            }
+                            @foreach (var op in agent.Operations)
+                            {
+                                <a asp-controller="Operation" asp-action="Briefing" asp-route-id="@op.Id" class="operation-link">
+                                    OP-@op.Id.ToString("D3") @op.Name.ToUpper()
+                                </a>
+                            }
+                        </p>
                     </div>
                     
                     <div class="agent-actions">

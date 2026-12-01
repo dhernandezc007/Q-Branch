@@ -17,5 +17,7 @@ public class AgentModel
     public string Organization   { get; set; } = "";
     
     public string Status { get; set; } = "Active";
+
+    public List<OperationModel> Operations { get; set; } = new();
     
 }

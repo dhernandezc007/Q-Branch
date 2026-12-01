@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Models;
 
@@ -8,7 +9,7 @@ public class MostWantedController(SisDbContext db) : Controller
 {
     public IActionResult Index(string? type)
     {
-        var results = db.MostWanted.AsQueryable();
+        var results = db.MostWanted.Include(t => t.Operations).AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(type))
         {

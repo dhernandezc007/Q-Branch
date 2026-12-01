@@ -1,0 +1,56 @@
+@model WebApplication1.Models.OperationModel
+@{
+    var agents = ViewData["Agents"] as List<WebApplication1.Models.AgentModel> ?? new();
+    var targets = ViewData["Targets"] as List<WebApplication1.Models.MostWantedModel> ?? new();
+}
+
+<div class="form-grid">
+    <div class="form-field">
+        <label for="AgentId">ASSIGNED AGENT</label>
+        <select id="AgentId" name="AgentId" class="form-input">
+            <option value="">— Unassigned —</option>
+            @foreach (var a in agents)
+            {
+                <option value="@a.Id" selected="@(a.Id == Model.AgentId)">
+                    @a.Id — @a.Name@(a.Status == "Inactive" ? " (inactive)" : "")
+                </option>
+            }
+        </select>
+        @if (agents.Count == 0)
+        {
+            <span class="field-hint">No agents registered yet. <a asp-controller="Agent" asp-action="Create" class="operation-link">REGISTER ONE</a></span>
+        }
+    </div>
+
+    <div class="form-field">
+        <label for="TargetId">TARGET</label>
+        <select id="TargetId" name="TargetId" class="form-input">
+            <option value="">— No target —</option>
+            @foreach (var t in targets)
+            {
+                <option value="@t.Id" selected="@(t.Id == Model.TargetId)">
+                    @t.Name (@t.Status)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label for="LocationId">DEPLOYMENT LOCATION</label>
+        <select id="LocationId" name="LocationId" class="form-input">
+            <option value="">— Not yet deployed —</option>
+            @foreach (var group in WebApplication1.Models.MissionLocations.All.GroupBy(l => l.Country).OrderBy(g => g.Key))
+            {
+                <optgroup label="@group.Key">
+                    @foreach (var l in group)
+                    {
+                        <option value="@l.Id" selected="@(l.Id == Model.LocationId)">
+                            @l.City@(l.FilmNote != "" ? $"  ({l.FilmNote})" : "")
+                        </option>
+                    }
+                </optgroup>
+            }
+        </select>
+        <span class="field-hint">The assigned agent appears here on the Tracking map.</span>
+    </div>
+</div>

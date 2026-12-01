@@ -1,0 +1,103 @@
+@model WebApplication1.Models.OperationModel
+
+@{
+    ViewData["Title"] = $"Briefing — {Model.Name}";
+    var agent = Model.Agent;
+    var target = Model.Target;
+}
+
+<div class="create-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        OPERATIONS DIVISION / MISSION BRIEFING
+    </div>
+
+    <div class="create-heading">
+        <div>
+            <h1>Operation <span>@Model.Name</span></h1>
+            <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No mission summary on file." : Model.Description)</p>
+        </div>
+
+        <div class="record-stamp">
+            <span>REF.</span>
+            <strong>OP-@Model.Id.ToString("D3")</strong>
+            <span>EYES ONLY</span>
+        </div>
+    </div>
+
+    <div class="wanted-filters">
+        <span class="wanted-badge op-status-@Model.Status.ToLower()">STATUS: @Model.Status.ToUpper()</span>
+        <span class="wanted-badge">LOCATION: @((Model.Location?.Label ?? "Not deployed").ToUpper())</span>
+        @if (Model.Outcome != "")
+        {
+            <span class="wanted-badge">OUTCOME: @Model.Outcome.ToUpper()</span>
+        }
+    </div>
+
+    <div class="briefing-grid">
+        <div class="form-panel">
+            <div class="form-panel-header">
+                <div>
+                    <span class="panel-index">01</span>
+                    <span class="panel-title">ASSIGNED AGENT</span>
+                </div>
+            </div>
+
+            @if (agent == null)
+            {
+                <p class="briefing-empty">No agent assigned.</p>
+            }
+            else
+            {
+                <div class="briefing-name">@agent.Name</div>
+                <dl class="briefing-facts">
+                    <dt>CODE</dt><dd>@agent.Id</dd>
+                    <dt>NATIONALITY</dt><dd>@agent.Nationality</dd>
+                    <dt>ORGANIZATION</dt><dd>@agent.Organization</dd>
+                    <dt>STATUS</dt><dd>@agent.Status</dd>
+                </dl>
+            }
+        </div>
+
+        <div class="form-panel">
+            <div class="form-panel-header">
+                <div>
+                    <span class="panel-index">02</span>
+                    <span class="panel-title">TARGET DOSSIER</span>
+                </div>
+                @if (target != null)
+                {
+                    <span class="wanted-badge threat-@target.ThreatLevel.ToLower()">THREAT: @target.ThreatLevel.ToUpper()</span>
+                }
+            </div>
+
+            @if (target == null)
+            {
+                <p class="briefing-empty">No target designated.</p>
+            }
+            else
+            {
+                <div class="briefing-name">@target.Name</div>
+                @if (!string.IsNullOrWhiteSpace(target.Alias))
+                {
+                    <p class="wanted-alias">a.k.a. @target.Alias</p>
+                }
+                <dl class="briefing-facts">
+                    <dt>TYPE</dt><dd>@target.Type</dd>
+                    <dt>STATUS</dt><dd>@target.Status</dd>
+                    <dt>AFFILIATION</dt><dd>@target.Affiliation</dd>
+                    <dt>LAST SEEN</dt><dd>@target.LastKnownLocation</dd>
+                    <dt>FILE</dt><dd>@target.Film</dd>
+                </dl>
+                <p class="briefing-notes">@target.Notes</p>
+            }
+        </div>
+    </div>
+
+    <div class="form-footer">
+        <a asp-action="Index" class="operation-link">← ALL OPERATIONS</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="submit-button">
+            UPDATE OPERATION <span>→</span>
+        </a>
+    </div>
+</div>

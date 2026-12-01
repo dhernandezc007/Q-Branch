@@ -13,7 +13,7 @@
     <div class="create-heading">
         <div>
             <h1>Edit <span>Operation</span></h1>
-            <p>Update the selected operation record.</p>
+            <p>Update the operation, its assignment and its status.</p>
         </div>
     </div>
 
@@ -34,6 +34,32 @@
                 <label asp-for="Description">DESCRIPTION</label>
                 <textarea asp-for="Description"
                           class="form-input"></textarea>
+            </div>
+
+            <partial name="_AssignmentFields" model="Model" />
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="Status">STATUS</label>
+                    <select id="Status" name="Status" class="form-input">
+                        @foreach (var s in WebApplication1.Models.OperationModel.Statuses)
+                        {
+                            <option value="@s" selected="@(s == Model.Status)">@s</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="Outcome">TARGET OUTCOME</label>
+                    <select id="Outcome" name="Outcome" class="form-input">
+                        <option value="">— Not applicable —</option>
+                        @foreach (var o in WebApplication1.Models.OperationModel.Outcomes)
+                        {
+                            <option value="@o" selected="@(o == Model.Outcome)">@o</option>
+                        }
+                    </select>
+                    <span class="field-hint">Only used when status is Completed. Updates the target's Most Wanted status.</span>
+                </div>
             </div>
 
             <div class="form-footer">

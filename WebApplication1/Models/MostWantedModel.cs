@@ -19,4 +19,6 @@ public class MostWantedModel
     public string LastKnownLocation { get; set; } = "";
     public string Film { get; set; } = "";
     public string Notes { get; set; } = "";
+
+    public List<OperationModel> Operations { get; set; } = new();
 }

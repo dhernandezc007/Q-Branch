@@ -14,7 +14,7 @@
     <div class="create-heading">
         <div>
             <h1>Operation <span>Register</span></h1>
-            <p>Create and manage temporary operation records.</p>
+            <p>Plan operations and assign agents to Most Wanted targets.</p>
         </div>
         
         <div class="record-stamp">
@@ -46,15 +46,10 @@
                           placeholder="Enter operation details"></textarea>
             </div>
             
-            <div class="form-field">
-                <label for="agent">AGENT</label>
-                <textarea id="agent" name="agent"
-                          class="form-input"
-                          placeholder="Enter operation details"></textarea>
-            </div>
+            <partial name="_AssignmentFields" model="new WebApplication1.Models.OperationModel()" />
 
             <div class="form-footer">
-                <span class="required-note">TEMPORARY RECORD</span>
+                <span class="required-note">STATUS: PLANNING</span>
                 <button type="submit" class="submit-button">
                     CREATE OPERATION <span>→</span>
                 </button>
@@ -81,13 +76,24 @@
             {
                 <div class="operation-row">
                     <div>
-                        <strong>@operation.Name</strong>
+                        <div class="wanted-title">
+                            <strong>@operation.Name</strong>
+                            <span class="wanted-badge op-status-@operation.Status.ToLower()">@operation.Status.ToUpper()</span>
+                        </div>
                         <p>@operation.Description</p>
-                        <p>@operation.Agent</p>
+                        <div class="wanted-meta">
+                            <span><em>AGENT</em> @(operation.Agent == null ? "Unassigned" : $"{operation.Agent.Id} — {operation.Agent.Name}")</span>
+                            <span><em>TARGET</em> @(operation.Target?.Name ?? "None")</span>
+                            <span><em>LOCATION</em> @(operation.Location?.Label ?? "Not deployed")</span>
+                        </div>
                         <span class="field-hint">REF. OP-@operation.Id.ToString("D3")</span>
                     </div>
 
                     <div class="operation-actions">
+                        <a asp-action="Briefing"
+                           asp-route-id="@operation.Id"
+                           class="operation-link">BRIEFING</a>
+
                         <a asp-action="Edit"
                            asp-route-id="@operation.Id"
                            class="operation-link">EDIT</a>

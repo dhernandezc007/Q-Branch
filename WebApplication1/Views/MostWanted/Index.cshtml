@@ -73,6 +73,19 @@
                             <span><em>FILE</em> @target.Film</span>
                         </div>
 
+                        @if (target.Operations.Count > 0)
+                        {
+                            <div class="wanted-meta">
+                                <span><em>PURSUED BY</em></span>
+                                @foreach (var op in target.Operations)
+                                {
+                                    <a asp-controller="Operation" asp-action="Briefing" asp-route-id="@op.Id" class="operation-link">
+                                        OP-@op.Id.ToString("D3") @op.Name.ToUpper()
+                                    </a>
+                                }
+                            </div>
+                        }
+
                         <span class="field-hint">REF. MW-@target.Id.ToString("D3")</span>
                     </div>
 
