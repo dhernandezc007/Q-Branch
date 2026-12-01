@@ -1107,3 +1107,116 @@ a.division-card:hover {
         flex-direction: column;
     }
 }
+
+/* =========================================
+   ACCESS TERMINAL (LOCK SCREEN)
+   ========================================= */
+
+.terminal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 8, 15, 0.82);
+    backdrop-filter: blur(8px);
+    transition: opacity 0.45s ease;
+}
+
+.terminal-overlay.terminal-closing {
+    opacity: 0;
+}
+
+.terminal-window {
+    width: min(680px, 100%);
+    border: 1px solid var(--border-bright);
+    background: #030a12;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(57, 135, 255, 0.08);
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+}
+
+.terminal-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--dim);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--border-bright);
+}
+
+.terminal-body {
+    height: 320px;
+    overflow-y: auto;
+    padding: 18px;
+    color: #7dffa8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.terminal-line {
+    min-height: 1.7em;
+    white-space: pre-wrap;
+}
+
+.terminal-success {
+    color: #b6ffcf;
+    font-weight: 600;
+}
+
+.terminal-error {
+    color: #ff7b7b;
+}
+
+.terminal-prompt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.terminal-prompt[hidden] {
+    display: none;
+}
+
+.terminal-prompt label {
+    white-space: nowrap;
+}
+
+.terminal-prompt input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    caret-color: #7dffa8;
+}
+
+.terminal-shake {
+    animation: terminal-shake 0.4s;
+}
+
+@keyframes terminal-shake {
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terminal-shake { animation: none; }
+    .terminal-overlay { transition: none; }
+}

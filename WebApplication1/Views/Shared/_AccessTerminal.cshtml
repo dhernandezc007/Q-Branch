@@ -1,0 +1,112 @@
+<div id="access-terminal" class="terminal-overlay" role="dialog" aria-modal="true" aria-labelledby="terminal-title">
+    <div class="terminal-window">
+        <div class="terminal-titlebar">
+            <span class="terminal-dots"><i></i><i></i><i></i></span>
+            <span id="terminal-title">SIS SECURE TERMINAL — VAUXHALL CROSS</span>
+        </div>
+
+        <div class="terminal-body" id="terminal-body">
+            <div id="terminal-log"></div>
+
+            <form id="terminal-form" class="terminal-prompt" autocomplete="off" hidden>
+                <label for="terminal-input">root@sis:~$ access --code</label>
+                <input id="terminal-input" type="password" spellcheck="false" autocapitalize="off" />
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const overlay = document.getElementById("access-terminal");
+    const log = document.getElementById("terminal-log");
+    const form = document.getElementById("terminal-form");
+    const input = document.getElementById("terminal-input");
+    const shell = document.querySelector(".app-shell");
+    let attempts = 0;
+
+    shell.inert = true;
+
+    const boot = [
+        "SECRET INTELLIGENCE SERVICE // SECURE BOOT v7.0.0",
+        "Establishing encrypted channel........ OK",
+        "Verifying terminal integrity.......... OK",
+        "Loading Q Branch modules.............. OK",
+        "",
+        "WARNING: Unauthorised access is an offence under the Official Secrets Act.",
+        "Enter access code to continue.",
+        ""
+    ];
+
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    function print(text, cls) {
+        const line = document.createElement("div");
+        line.className = "terminal-line" + (cls ? " " + cls : "");
+        line.textContent = text;
+        log.appendChild(line);
+        log.parentElement.scrollTop = log.parentElement.scrollHeight;
+        return line;
+    }
+
+    async function type(text, cls) {
+        const line = print("", cls);
+        for (const ch of text) {
+            line.textContent += ch;
+            await sleep(12);
+        }
+    }
+
+    async function run() {
+        for (const l of boot) {
+            await type(l);
+            await sleep(120);
+        }
+        form.hidden = false;
+        input.focus();
+    }
+
+    overlay.addEventListener("click", () => { if (!form.hidden) input.focus(); });
+
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const code = input.value;
+        input.value = "";
+        form.hidden = true;
+        print("root@sis:~$ access --code " + "*".repeat(code.length));
+        await type("Authenticating...");
+
+        let granted = false;
+        try {
+            const res = await fetch("@Url.Action("Unlock", "Access")", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ code })
+            });
+            granted = (await res.json()).granted;
+        } catch {
+            await type("ERROR: secure channel unavailable.", "terminal-error");
+        }
+
+        if (granted) {
+            await type("ACCESS GRANTED. Welcome back, 007.", "terminal-success");
+            await sleep(700);
+            overlay.classList.add("terminal-closing");
+            await sleep(450);
+            overlay.remove();
+            shell.inert = false;
+            return;
+        }
+
+        attempts++;
+        overlay.querySelector(".terminal-window").classList.add("terminal-shake");
+        setTimeout(() => overlay.querySelector(".terminal-window").classList.remove("terminal-shake"), 400);
+        await type(`ACCESS DENIED. Attempt ${attempts} logged.`, "terminal-error");
+        print("");
+        form.hidden = false;
+        input.focus();
+    });
+
+    run();
+})();
+</script>

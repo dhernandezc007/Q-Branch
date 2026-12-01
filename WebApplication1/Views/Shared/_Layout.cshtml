@@ -1,3 +1,6 @@
+@{
+    var unlocked = WebApplication1.Controllers.AccessController.IsUnlocked(Context.Request);
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +19,12 @@
         <div class="topbar-status">
             <span class="status-dot"></span>
             SECURE CHANNEL
+            @if (unlocked)
+            {
+                <form asp-controller="Access" asp-action="Lock" method="post">
+                    <button type="submit" class="operation-link">LOCK</button>
+                </form>
+            }
         </div>
     </header>
 
@@ -28,6 +37,11 @@
         <span>AUTHORIZED ACCESS ONLY</span>
     </footer>
 </div>
+
+@if (!unlocked)
+{
+    <partial name="_AccessTerminal" />
+}
 
 @await RenderSectionAsync("Scripts", required: false)
 </body>
