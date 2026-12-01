@@ -1,0 +1,56 @@
+@model WebApplication1.Models.MostWantedModel
+
+<div class="form-grid">
+    <div class="form-field">
+        <label asp-for="Name">NAME</label>
+        <input asp-for="Name" class="form-input" placeholder="e.g. Ernst Stavro Blofeld" required />
+        <span asp-validation-for="Name" class="field-error"></span>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Alias">ALIAS</label>
+        <input asp-for="Alias" class="form-input" placeholder="e.g. Franz Oberhauser" />
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Type">TYPE</label>
+        <select asp-for="Type" class="form-input">
+            <option value="Individual">Individual</option>
+            <option value="Organization">Organization</option>
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="ThreatLevel">THREAT LEVEL</label>
+        <select asp-for="ThreatLevel" class="form-input">
+            <option value="Extreme">Extreme</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+        </select>
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Status">STATUS</label>
+        <input asp-for="Status" class="form-input" placeholder="e.g. At Large" />
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Affiliation">AFFILIATION</label>
+        <input asp-for="Affiliation" class="form-input" placeholder="e.g. SPECTRE" />
+    </div>
+
+    <div class="form-field">
+        <label asp-for="LastKnownLocation">LAST KNOWN LOCATION</label>
+        <input asp-for="LastKnownLocation" class="form-input" placeholder="e.g. Rome, Italy" />
+    </div>
+
+    <div class="form-field">
+        <label asp-for="Film">FILE / FILM</label>
+        <input asp-for="Film" class="form-input" placeholder="e.g. Spectre" />
+    </div>
+</div>
+
+<div class="form-field">
+    <label asp-for="Notes">NOTES</label>
+    <textarea asp-for="Notes" class="form-input" placeholder="Intelligence summary"></textarea>
+</div>

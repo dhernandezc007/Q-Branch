@@ -995,3 +995,115 @@ a.division-card:hover {
         width: 100%;
     }
 }
+/* =========================================
+   INTELLIGENCE / MOST WANTED
+   ========================================= */
+
+.wanted-filters {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 6px;
+}
+
+.wanted-filter {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.wanted-filter:hover,
+.wanted-filter.active {
+    border-color: var(--blue);
+    color: var(--text);
+}
+
+.wanted-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid #263751;
+}
+
+.wanted-row:last-child {
+    border-bottom: none;
+}
+
+.wanted-main p {
+    color: #91a2bd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 6px 0;
+}
+
+.wanted-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.wanted-title strong {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+    margin-right: 6px;
+}
+
+.wanted-alias {
+    font-style: italic;
+}
+
+.wanted-badge {
+    padding: 2px 8px;
+    border: 1px solid var(--border-bright);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.wanted-badge.threat-extreme {
+    border-color: #c74a4a;
+    color: #ef8585;
+}
+
+.wanted-badge.threat-high {
+    border-color: #c78a3a;
+    color: #f0b46a;
+}
+
+.wanted-badge.threat-moderate {
+    border-color: var(--blue);
+    color: var(--blue-bright);
+}
+
+.wanted-badge.status-badge {
+    color: var(--dim);
+}
+
+.wanted-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 8px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.wanted-meta em {
+    font-style: normal;
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-right: 6px;
+}
+
+@media (max-width: 600px) {
+    .wanted-row {
+        flex-direction: column;
+    }
+}

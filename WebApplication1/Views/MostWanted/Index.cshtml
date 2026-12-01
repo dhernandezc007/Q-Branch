@@ -1,0 +1,111 @@
+@model List<WebApplication1.Models.MostWantedModel>
+
+@{
+    ViewData["Title"] = "Most Wanted";
+    var filter = ViewData["Filter"] as string ?? "";
+}
+
+<div class="create-page">
+    <div class="page-eyebrow">
+        <span class="status-dot"></span>
+        INTELLIGENCE DIVISION / TARGET LIST
+    </div>
+
+    <div class="create-heading">
+        <div>
+            <h1>Most <span>Wanted</span></h1>
+            <p>Hostile individuals and organizations of interest to the Service.</p>
+        </div>
+
+        <div class="record-stamp">
+            <span>DOCUMENT</span>
+            <strong>003-W</strong>
+            <span>TOP SECRET</span>
+        </div>
+    </div>
+
+    <div class="form-panel">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">01</span>
+                <span class="panel-title">TARGET DOSSIERS</span>
+            </div>
+            <span class="panel-code">@Model.Count RECORD(S)</span>
+        </div>
+
+        <div class="wanted-filters">
+            <a asp-action="Index" class="wanted-filter @(filter == "" ? "active" : "")">ALL</a>
+            <a asp-action="Index" asp-route-type="Organization"
+               class="wanted-filter @(filter == "Organization" ? "active" : "")">ORGANIZATIONS</a>
+            <a asp-action="Index" asp-route-type="Individual"
+               class="wanted-filter @(filter == "Individual" ? "active" : "")">INDIVIDUALS</a>
+        </div>
+
+        @if (Model.Count == 0)
+        {
+            <p>No targets on file.</p>
+        }
+        else
+        {
+            foreach (var target in Model)
+            {
+                <div class="wanted-row">
+                    <div class="wanted-main">
+                        <div class="wanted-title">
+                            <strong>@target.Name</strong>
+                            <span class="wanted-badge">@target.Type.ToUpper()</span>
+                            <span class="wanted-badge threat-@target.ThreatLevel.ToLower()">
+                                THREAT: @target.ThreatLevel.ToUpper()
+                            </span>
+                            <span class="wanted-badge status-badge">@target.Status.ToUpper()</span>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(target.Alias))
+                        {
+                            <p class="wanted-alias">a.k.a. @target.Alias</p>
+                        }
+
+                        <p>@target.Notes</p>
+
+                        <div class="wanted-meta">
+                            <span><em>AFFILIATION</em> @target.Affiliation</span>
+                            <span><em>LAST SEEN</em> @target.LastKnownLocation</span>
+                            <span><em>FILE</em> @target.Film</span>
+                        </div>
+
+                        <span class="field-hint">REF. MW-@target.Id.ToString("D3")</span>
+                    </div>
+
+                    <div class="operation-actions">
+                        <a asp-action="Edit" asp-route-id="@target.Id" class="operation-link">EDIT</a>
+
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden" name="id" value="@target.Id" />
+                            <button type="submit" class="operation-link delete-link">REMOVE</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="form-panel" style="margin-top: 24px;">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">02</span>
+                <span class="panel-title">ADD TARGET</span>
+            </div>
+        </div>
+
+        <form asp-action="Create" method="post">
+            <partial name="_TargetFields" model="new WebApplication1.Models.MostWantedModel()" />
+
+            <div class="form-footer">
+                <span class="required-note">TEMPORARY RECORD</span>
+                <button type="submit" class="submit-button">
+                    ADD TO LIST <span>→</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
