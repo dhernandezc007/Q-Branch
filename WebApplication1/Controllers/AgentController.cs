@@ -1,17 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
+using WebApplication1.Data;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers;
 
-public class AgentController : Controller
+public class AgentController(SisDbContext db) : Controller
 {
-    private static readonly List<AgentModel> Agents = new(); // A list of Agents
-
-
     [HttpGet]
     public IActionResult Create()
     {
-        return View(Agents);
+        return View(db.Agents.OrderBy(a => a.Id).ToList());
     }
 
     [HttpPost]
@@ -25,7 +23,8 @@ public class AgentController : Controller
         if (!string.IsNullOrWhiteSpace(id) &&
             !string.IsNullOrWhiteSpace(name) &&
             !string.IsNullOrWhiteSpace(nationality) &&
-            !string.IsNullOrWhiteSpace(organization))
+            !string.IsNullOrWhiteSpace(organization) &&
+            db.Agents.Find(id) == null) // agent IDs must be unique
         {
             // Accept only the two supported status values.
             if (status != "Active" && status != "Inactive")
@@ -33,7 +32,7 @@ public class AgentController : Controller
                 status = "Active";
             }
 
-            Agents.Add(new AgentModel
+            db.Agents.Add(new AgentModel
             {
                 Id = id,
                 Name = name,
@@ -41,6 +40,7 @@ public class AgentController : Controller
                 Organization = organization,
                 Status = status
             });
+            db.SaveChanges();
         }
 
         return RedirectToAction(nameof(Create));
@@ -49,20 +49,20 @@ public class AgentController : Controller
     [HttpGet]
     public IActionResult Edit(string id)
     {
-        var agent = Agents.FirstOrDefault(x => x.Id == id);
-        
+        var agent = db.Agents.Find(id);
+
         if (agent == null)
         {
             return NotFound();
         }
-        
+
         return View(agent);
     }
 
     [HttpPost]
     public IActionResult Edit(AgentModel updated)
     {
-        var agent = Agents.FirstOrDefault(x => x.Id == updated.Id);
+        var agent = db.Agents.Find(updated.Id);
 
         if (agent == null)
         {
@@ -77,6 +77,7 @@ public class AgentController : Controller
         }
 
         agent.Status = updated.Status;
+        db.SaveChanges();
 
         return RedirectToAction(nameof(Create));
     }

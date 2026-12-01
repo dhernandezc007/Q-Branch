@@ -1,17 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
+using WebApplication1.Data;
 using WebApplication1.Models;
 
 namespace WebApplication1.Controllers;
 
-public class OperationController : Controller
+public class OperationController(SisDbContext db) : Controller
 {
-    private static readonly List<OperationModel> Operations = new(); // A list of operations
-
-    private static int _nextId = 1;
-
     public IActionResult Index()
     {
-        return View(Operations);
+        return View(db.Operations.OrderBy(o => o.Id).ToList());
     }
 
     [HttpPost]
@@ -19,13 +16,13 @@ public class OperationController : Controller
     {
         if (!string.IsNullOrWhiteSpace(name))
         {
-            Operations.Add(new OperationModel
+            db.Operations.Add(new OperationModel
             {
-                Id = _nextId++, // Increments ID
                 Name = name,
                 Description = description ?? "",
-                Agent = agent
+                Agent = agent ?? ""
             });
+            db.SaveChanges();
         }
 
         return RedirectToAction(nameof(Index));
@@ -34,11 +31,12 @@ public class OperationController : Controller
     [HttpPost]
     public IActionResult Delete(int id)
     {
-        var operation = Operations.FirstOrDefault(x => x.Id == id);
+        var operation = db.Operations.Find(id);
 
         if (operation != null)
         {
-            Operations.Remove(operation);
+            db.Operations.Remove(operation);
+            db.SaveChanges();
         }
 
         return RedirectToAction(nameof(Index));
@@ -47,7 +45,7 @@ public class OperationController : Controller
     [HttpGet]
     public IActionResult Edit(int id)
     {
-        var operation = Operations.FirstOrDefault(x => x.Id == id);
+        var operation = db.Operations.Find(id);
 
         if (operation == null)
         {
@@ -60,7 +58,7 @@ public class OperationController : Controller
     [HttpPost]
     public IActionResult Edit(OperationModel updated)
     {
-        var operation = Operations.FirstOrDefault(x => x.Id == updated.Id);
+        var operation = db.Operations.Find(updated.Id);
 
         if (operation == null)
         {
@@ -75,6 +73,7 @@ public class OperationController : Controller
 
         operation.Name = updated.Name;
         operation.Description = updated.Description ?? "";
+        db.SaveChanges();
 
         return RedirectToAction(nameof(Index));
     }
