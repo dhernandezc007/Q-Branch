@@ -5,3 +5,15 @@
 
 # macOS
 .DS_Store
+
+# .NET build output
+bin/
+obj/
+
+# Rider per-user settings
+.idea/**/workspace.xml
+.idea/**/contentModel.xml
+.idea/**/projectSettingsUpdater.xml
+.idea/**/usage.statistics.xml
+.idea/**/shelf/
+*.user
