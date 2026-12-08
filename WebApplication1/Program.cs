@@ -4,8 +4,14 @@ using WebApplication1.Data;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
+// Resolve the SQLite file against the project folder (not the current working directory),
+// so every launch — Rider, dotnet run, or the built exe — uses the same sis.db.
+var sisConnection = new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder(
+    builder.Configuration.GetConnectionString("Sis"));
+sisConnection.DataSource = Path.Combine(builder.Environment.ContentRootPath, sisConnection.DataSource);
+
 builder.Services.AddDbContext<SisDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("Sis")));
+    options.UseSqlite(sisConnection.ToString()));
 
 var app = builder.Build();
 

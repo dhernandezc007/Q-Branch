@@ -131,24 +131,30 @@
 
         @if (Model.Count == 0)
         {
-            <p>No agents registered yet.</p>
+            <p class="agent-empty">No agents registered yet.</p>
         }
         else
         {
             @foreach (var agent in Model)
             {
                 <div class="agent-row">
-                    <div>
-                        <p><strong>ID:</strong> @agent.Id</p>
-                        <p><strong>NAME:</strong> @agent.Name</p>
-                        <p><strong>NATIONALITY:</strong> @agent.Nationality</p>
-                        <p><strong>ORGANIZATION:</strong> @agent.Organization</p>
-                        <p><strong>STATUS:</strong> @agent.Status</p>
-                        <p>
-                            <strong>ASSIGNMENTS:</strong>
+                    <div class="agent-main">
+                        <div class="wanted-title">
+                            <span class="agent-id">@agent.Id</span>
+                            <strong>@agent.Name</strong>
+                            <span class="wanted-badge agent-status-@agent.Status.ToLower()">@agent.Status.ToUpper()</span>
+                        </div>
+
+                        <div class="wanted-meta">
+                            <span><em>NATIONALITY</em> @agent.Nationality</span>
+                            <span><em>ORGANIZATION</em> @agent.Organization</span>
+                        </div>
+
+                        <div class="agent-assignments">
+                            <em>ASSIGNMENTS</em>
                             @if (agent.Operations.Count == 0)
                             {
-                                <span>None</span>
+                                <span class="agent-none">None</span>
                             }
                             @foreach (var op in agent.Operations)
                             {
@@ -156,9 +162,9 @@
                                     OP-@op.Id.ToString("D3") @op.Name.ToUpper()
                                 </a>
                             }
-                        </p>
+                        </div>
                     </div>
-                    
+
                     <div class="agent-actions">
                         <a asp-action="Edit"
                            asp-route-id="@agent.Id"

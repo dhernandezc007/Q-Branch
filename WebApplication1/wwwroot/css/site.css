@@ -470,17 +470,91 @@ body {
     margin: 24px 0 30px;
 }
 
-.home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+/* Homepage situation report */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
 }
 
-.home-primary-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 28px;
+.status-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px;
+    border: 1px solid #263751;
+    background: linear-gradient(145deg, #111e32, #0b1423);
+    color: var(--text);
     text-decoration: none;
+    transition: border-color 180ms ease;
+}
+
+.status-tile:hover {
+    border-color: var(--blue);
+}
+
+.status-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+}
+
+.status-value {
+    color: var(--blue-bright);
+    font-size: 38px;
+    font-weight: 300;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.status-tile-alert .status-value {
+    color: #ef8585;
+}
+
+.status-tile-alert:hover {
+    border-color: #c74a4a;
+}
+
+.recent-ops {
+    margin-bottom: 42px;
+}
+
+.recent-op {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 25px;
+    border-bottom: 1px solid #263751;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.recent-op:last-child {
+    border-bottom: none;
+}
+
+.recent-op:hover {
+    background: rgba(57, 135, 255, 0.06);
+}
+
+.recent-op-ref {
+    color: var(--blue-bright);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.recent-op-name {
+    overflow: hidden;
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.recent-op-meta {
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .section-heading {
@@ -598,6 +672,19 @@ a.division-card:hover {
         min-height: 180px;
     }
 
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recent-op {
+        grid-template-columns: 70px minmax(0, 1fr) auto;
+        padding: 14px 17px;
+    }
+
+    .recent-op-meta {
+        display: none;
+    }
+
     .welcome-section h1 {
         letter-spacing: -1.5px;
     }
@@ -607,10 +694,29 @@ a.division-card:hover {
 .operation-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
-    padding: 22px 0;
+    padding: 20px 25px;
     border-bottom: 1px solid #263751;
+}
+
+.operation-main {
+    min-width: 0;
+}
+
+.operation-row .wanted-title strong {
+    font-size: 16px;
+}
+
+.operation-row p {
+    margin: 6px 0;
+}
+
+.operation-empty {
+    margin: 0;
+    padding: 22px 25px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .operation-row:last-child {
@@ -630,8 +736,16 @@ a.division-card:hover {
 
 .operation-actions {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 18px;
+    padding-top: 4px;
+}
+
+/* The DELETE button sits in its own form; don't let the panel's form padding apply to it. */
+.form-panel .operation-actions form {
+    margin: 0;
+    padding: 0;
 }
 
 .operation-link {
@@ -657,21 +771,83 @@ a.division-card:hover {
     .operation-row {
         align-items: flex-start;
         flex-direction: column;
+        padding: 18px 17px;
     }
 }
 
 .agent-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
-    padding: 22px 0;
+    padding: 20px 25px;
     border-bottom: 1px solid #263751;
 }
+
+.agent-row:last-child {
+    border-bottom: none;
+}
+
+.agent-main {
+    min-width: 0;
+}
+
+.agent-id {
+    padding: 2px 8px;
+    border: 1px solid var(--blue);
+    color: var(--blue-bright);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.wanted-title .agent-id + strong {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.wanted-badge.agent-status-active   { border-color: #3f9a64; color: #7dd9a0; }
+.wanted-badge.agent-status-inactive { border-color: var(--border-bright); color: var(--dim); }
+
+.agent-assignments {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.agent-assignments em {
+    font-style: normal;
+    color: var(--dim);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.agent-none {
+    color: var(--dim);
+}
+
+.agent-empty {
+    margin: 0;
+    padding: 22px 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 .agent-actions {
     display: flex;
     align-items: center;
     gap: 18px;
+    padding-top: 4px;
+}
+
+@media (max-width: 600px) {
+    .agent-row {
+        flex-direction: column;
+        padding: 18px 17px;
+    }
 }
 
 .agent-link {

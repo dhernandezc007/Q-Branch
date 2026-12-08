@@ -1,4 +1,6 @@
 
+@model WebApplication1.Controllers.HomeController.HomeStatus
+
 @{
     ViewData["Title"] = "Command Center";
 }
@@ -21,23 +23,62 @@
             </h1>
 
             <p class="welcome-description">
-                Welcome to Q Branch. 
+                Welcome to the Command Center.
             </p>
-        
-        
-            <div class="home-actions">
-                <a asp-controller="Agent"
-                   asp-action="Create"
-                   class="submit-button home-primary-button">
-                    REGISTER NEW AGENT <span>→</span>
-                </a>
-            </div> 
-        
-        
         </div>
 
         <img src="~/images/mi6-emblem.svg" alt="MI6 — Secret Intelligence Service emblem"
              class="welcome-emblem" width="240" height="240" />
+    </div>
+
+    <!-- Live status summary -->
+    <div class="section-heading">
+        <span>SITUATION REPORT</span>
+        <span class="panel-code">LIVE</span>
+    </div>
+
+    <div class="status-grid">
+        <a asp-controller="Agent" asp-action="Create" class="status-tile">
+            <span class="status-label">ACTIVE AGENTS</span>
+            <span class="status-value">@Model.ActiveAgents.ToString("D2")</span>
+        </a>
+        <a asp-controller="Operation" asp-action="Index" class="status-tile">
+            <span class="status-label">OPERATIONS UNDERWAY</span>
+            <span class="status-value">@Model.OperationsUnderway.ToString("D2")</span>
+        </a>
+        <a asp-controller="MostWanted" asp-action="Index" class="status-tile status-tile-alert">
+            <span class="status-label">HIGH-THREAT TARGETS AT LARGE</span>
+            <span class="status-value">@Model.HighThreatsAtLarge.ToString("D2")</span>
+        </a>
+    </div>
+
+    <div class="form-panel recent-ops">
+        <div class="form-panel-header">
+            <div>
+                <span class="panel-index">//</span>
+                <span class="panel-title">RECENT OPERATIONS</span>
+            </div>
+            <a asp-controller="Operation" asp-action="Index" class="operation-link">VIEW ALL →</a>
+        </div>
+
+        @if (Model.RecentOperations.Count == 0)
+        {
+            <p class="operation-empty">No operations on file.</p>
+        }
+        else
+        {
+            foreach (var op in Model.RecentOperations)
+            {
+                <a asp-controller="Operation" asp-action="Briefing" asp-route-id="@op.Id" class="recent-op">
+                    <span class="recent-op-ref">OP-@op.Id.ToString("D3")</span>
+                    <span class="recent-op-name">@op.Name</span>
+                    <span class="recent-op-meta">
+                        @(op.Agent?.Name ?? "Unassigned") · @(op.Target?.Name ?? "No target")
+                    </span>
+                    <span class="wanted-badge op-status-@op.Status.ToLower()">@op.Status.ToUpper()</span>
+                </a>
+            }
+        }
     </div>
 
     <div class="section-heading">
@@ -89,16 +130,7 @@
             </span>
             <span class="division-arrow">↗</span>
         </a>
-        <!--
-        <div class="division-card division-disabled">
-            <span class="division-number">03 / INTELLIGENCE</span>
-            <span class="division-title">Classified Code</span>
-            <span class="division-description">
-                Centralized intelligence and encrypted code.
-            </span>
-            <span class="division-arrow">↗</span>
-        </div>
-        -->
+
         
     </div>
 
